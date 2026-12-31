@@ -6,7 +6,6 @@ public class Main {
         car.setDriver(dana);
         car.drive();
 
-        // The driver can still act independently after leaving the car.
         car.removeDriver();
         dana.walk();
     }
@@ -40,12 +39,8 @@ class Driver {
     }
 }
 
-// 1. Inheritance. A car is a vehicle and inherits move().
 class Car extends Vehicle {
-    // 2. Composition. Each car creates and owns its own engine.
     private final Engine engine = new Engine();
-
-    // 3. Aggregation. A driver exists independently of the car.
     private Driver driver;
 
     public void setDriver(Driver driver) {
@@ -64,6 +59,6 @@ class Car extends Vehicle {
 
         System.out.println(driver.getName() + " is at the wheel.");
         engine.start();
-        move(); // Inherited from Vehicle.
+        move();
     }
 }
